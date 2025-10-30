@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <title>Dentasys | App Dental</title>
@@ -10,7 +11,8 @@
     <!-- App favicon -->
     <link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}">
     <!-- jquery.vectormap css -->
-    <link href="{{ asset('assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css') }}"
+        rel="stylesheet" type="text/css" />
     <!-- Bootstrap Css -->
     <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
     <!-- Icons Css -->
@@ -23,6 +25,7 @@
     <link rel="stylesheet" href="{{ asset('assets/libs/@fullcalendar/timegrid/main.min.css') }}" />
     @livewireStyles
 </head>
+
 <body data-topbar="dark">
     <x-banner />
     <!-- <body data-layout="horizontal" data-topbar="dark"> -->
@@ -41,7 +44,7 @@
         <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
             <div class="main-content">
                 <div class="page-content">
-                @yield('content')
+                    @yield('content')
                 </div>
             </div>
         </div>
@@ -70,11 +73,12 @@
     <script src="{{ asset('assets/libs/@fullcalendar/timegrid/main.min.js') }}"></script>
 
     <!-- apexcharts -->
-{{--    <script src="{{ asset('assets/libs/apexcharts/apexcharts.min.js') }}"></script>--}}
+    {{--    <script src="{{ asset('assets/libs/apexcharts/apexcharts.min.js') }}"></script> --}}
 
     <!-- jquery.vectormap map -->
     <script src="{{ asset('assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.min.js') }}"></script>
-    <script src="{{ asset('assets/libs/admin-resources/jquery.vectormap/maps/jquery-jvectormap-us-merc-en.js') }}"></script>
+    <script src="{{ asset('assets/libs/admin-resources/jquery.vectormap/maps/jquery-jvectormap-us-merc-en.js') }}">
+    </script>
 
     <script src="{{ asset('assets/js/pages/dashboard.init.js') }}"></script>
 
@@ -84,4 +88,5 @@
     @stack('scripts')
     @stack('styles')
 </body>
+
 </html>

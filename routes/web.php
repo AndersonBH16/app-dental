@@ -13,10 +13,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return redirect('/login');
 })->middleware([
-//    \App\Http\Middleware\DisablePreventBack::class,
+    //    \App\Http\Middleware\DisablePreventBack::class, n
 ]);
 
-Route::get('clean-cache', function (){
+Route::get('clean-cache', function () {
     Artisan::call('route:clear');
     Artisan::call('cache:clear');
     Artisan::call('config:clear');
@@ -35,9 +35,9 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-//    Route::get('/dashboard', function () {
-//        return view('dashboard');
-//    })->name('dashboard');
+    //    Route::get('/dashboard', function () {
+    //        return view('dashboard');
+    //    })->name('dashboard');
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/citas', [CitaController::class, 'index'])->name('ver-citas');
     Route::get('/ver-citas', [CitaController::class, 'getAllCitas']);

@@ -16,10 +16,7 @@ return new class extends Migration
             $table->id();
             $table->integer('type')->default(Odontograma::TYPE_INITIAL);
             $table->dateTime('date');
-            $table->integer('paciente_id');
-            $table->foreign('paciente_id')->references('id')
-                ->on('pacientes')
-                ->onDelete('cascade');
+            $table->foreignId('paciente_id')->constrained('pacientes')->onDelete('cascade');
             $table->longText('payload');
             $table->string('specifications')->default('');
             $table->string('observations')->default('');

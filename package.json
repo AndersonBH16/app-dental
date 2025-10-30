@@ -3,7 +3,8 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "docker:dev": "docker-compose -f docker-compose.dev.yaml up --build -d"
     },
     "devDependencies": {
         "@tailwindcss/forms": "^0.5.7",

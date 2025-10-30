@@ -71,6 +71,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('historial_medicos');
+        Schema::dropIfExists('historial_medico');
     }
 };

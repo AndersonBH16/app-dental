@@ -18,11 +18,9 @@ return new class extends Migration
             $table->date('fecha');
             $table->time('hora_inicio');
             $table->time('hora_fin');
-            $table->integer('paciente_id');
+            $table->foreignId('paciente_id')->constrained('pacientes')->onDelete('cascade');
             $table->enum('estado', ['pendiente', 'en proceso', 'terminado', 'cancelado'])->default('pendiente');
             $table->timestamps();
-
-            $table->foreign('paciente_id')->references('id')->on('pacientes')->onDelete('cascade');
         });
     }
 
