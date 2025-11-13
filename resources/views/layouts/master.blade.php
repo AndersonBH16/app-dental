@@ -41,7 +41,7 @@
         <!-- ============================================================== -->
         <!-- Start right Content here -->
         <!-- ============================================================== -->
-        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto py-6 px-2 sm:px-6 lg:px-8">
             <div class="main-content">
                 <div class="page-content">
                     @yield('content')

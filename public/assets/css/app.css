@@ -64,7 +64,6 @@ File: Main Css File
 }
 
 .navbar-brand-box {
-  padding: 0 1.5rem;
   text-align: center;
   width: 240px;
 }
@@ -573,6 +572,7 @@ body[data-layout=horizontal] .footer {
 }
 .vertical-collpsed .navbar-brand-box {
   width: 70px !important;
+  background-color: red;
 }
 .vertical-collpsed .logo span.logo-lg {
   display: none;
