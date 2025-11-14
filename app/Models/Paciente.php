@@ -12,8 +12,17 @@ class Paciente extends Model
     protected $table = 'pacientes';
 
     protected $fillable = [
-        'dni', 'nombres', 'apellido_paterno', 'apellido_materno',
-        'genero', 'telefono', 'email', 'fecha_nacimiento', 'direccion', 'estado'];
+        'dni',
+        'nombres',
+        'apellido_paterno',
+        'apellido_materno',
+        'genero',
+        'telefono',
+        'email',
+        'fecha_nacimiento',
+        'direccion',
+        'estado'
+    ];
 
     public function fullname()
     {
@@ -23,5 +32,10 @@ class Paciente extends Model
     public function odontograms()
     {
         return $this->hasMany(Odontograma::class, 'paciente_id', 'id');
+    }
+
+    public function scopeActivos($query)
+    {
+        return $query->where('estado', 'activo');
     }
 }

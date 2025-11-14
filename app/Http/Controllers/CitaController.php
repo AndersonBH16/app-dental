@@ -50,14 +50,14 @@ class CitaController extends Controller
      */
     public function store(Request $request)
     {
-//        $request->validate([
-//            'title'         => 'required|string|max:255',
-//            'description'   => 'nullable|string',
-//            'fecha'         => 'required|date',
-//            'hora_inicio'   => 'required|date_format:H:i',
-//            'duracion'      => 'required|integer',
-//            'paciente_id'   => 'required|exists:pacientes,id',
-//        ]);
+        //        $request->validate([
+        //            'title'         => 'required|string|max:255',
+        //            'description'   => 'nullable|string',
+        //            'fecha'         => 'required|date',
+        //            'hora_inicio'   => 'required|date_format:H:i',
+        //            'duracion'      => 'required|integer',
+        //            'paciente_id'   => 'required|exists:pacientes,id',
+        //        ]);
 
         try {
             $duracion = (int) $request->duracion;
@@ -73,7 +73,7 @@ class CitaController extends Controller
             ]);
 
             return response()->json(['success' => true, 'message' => 'Cita creada exitosamente']);
-        }catch (\Exception $e){
+        } catch (\Exception $e) {
             echo $e->getMessage();
             return response()->json(['success' => false, 'message' => 'Error al crear la cita.'], 500);
         }
@@ -124,7 +124,6 @@ class CitaController extends Controller
             ]);
 
             return response()->json(['message' => 'Cita actualizada exitosamente.'], 200);
-
         } catch (\Exception $e) {
             return response()->json(['message' => 'Hubo un error al actualizar la cita.'], 500);
         }

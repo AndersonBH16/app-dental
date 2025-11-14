@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Paciente;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,7 +20,13 @@ class CitaFactory extends Factory
         // php artisan make:factory CitaFactory --model=Cita
 
         return [
-
+            'titulo' => $this->faker->sentence(3),
+            'descripcion' => $this->faker->paragraph(),
+            'fecha' => $this->faker->dateTimeBetween('-1 week', 'now'),
+            'hora_inicio' => $this->faker->time('H:i:s', 'now'),
+            'hora_fin' => $this->faker->time('H:i:s', 'now'),
+            'paciente_id' => Paciente::factory(),
+            'estado' => $this->faker->randomElement(['pendiente', 'en proceso', 'terminado', 'cancelado']),
         ];
     }
 }

@@ -31,7 +31,8 @@
             <div class="row">
                 <div class="col-lg">
                     <label class="form-label" for="titulo">Título</label>
-                    <input type="text" class="form-control" id="titulo" name="titulo" placeholder="Escriba algún nombre para la cita" required>
+                    <input type="text" class="form-control" id="titulo" name="titulo"
+                        placeholder="Escriba algún nombre para la cita" required>
                 </div>
             </div>
             <div class="row mt-3">
@@ -64,9 +65,9 @@
                     <label class="form-label" for="paciente">Paciente</label>
                     <select id="paciente" class="pacientes-select">
                         <option></option>
-                        @foreach($pacientes as $paciente)
+                        @foreach ($pacientes as $paciente)
                             <option value="{{ $paciente->id }}" data-dni="{{ $paciente->dni }}">
-                                {{ $paciente->nombre.' '.$paciente->apellido_paterno.' '.$paciente->apellido_materno }}
+                                {{ $paciente->nombre . ' ' . $paciente->apellido_paterno . ' ' . $paciente->apellido_materno }}
                             </option>
                         @endforeach
                     </select>
@@ -88,11 +89,11 @@
 
 
     <style>
-        .fc-col-header-cell-cushion{
+        .fc-col-header-cell-cushion {
             color: teal;
         }
 
-        .fc-daygrid-day-number{
+        .fc-daygrid-day-number {
             color: teal;
         }
 
@@ -115,8 +116,10 @@
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar/index.global.min.js'></script>
     <script src="{{ asset('assets/libs/select2/js/select2.full.min.js') }}"></script>
 
+
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
+
             const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
             $('.pacientes-select').select2({
@@ -142,7 +145,7 @@
                 eventClassNames: function(event) {
                     return ['my-custom-event'];
                 },
-                select: function (info) {
+                select: function(info) {
                     const modal = new bootstrap.Modal(document.getElementById('crearCitaModal'));
                     modal.show();
 
@@ -156,25 +159,25 @@
                     fechaInput.value = selectedDate;
                     fechaInput.setAttribute('disabled', true);
 
-                    document.getElementById('crearCitaForm').onsubmit = function (e) {
+                    document.getElementById('crearCitaForm').onsubmit = function(e) {
                         e.preventDefault();
                         const data = {
-                            title       : document.getElementById('titulo').value,
-                            description : document.getElementById('descripcion').value,
-                            fecha       : selectedDate,
-                            hora_inicio : document.getElementById('horaInicio').value,
-                            duracion    : document.getElementById('duracion').value,
-                            paciente_id : document.getElementById('paciente').value
+                            title: document.getElementById('titulo').value,
+                            description: document.getElementById('descripcion').value,
+                            fecha: selectedDate,
+                            hora_inicio: document.getElementById('horaInicio').value,
+                            duracion: document.getElementById('duracion').value,
+                            paciente_id: document.getElementById('paciente').value
                         };
 
                         fetch('/citas', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'X-CSRF-TOKEN': csrfToken,
-                            },
-                            body: JSON.stringify(data),
-                        })
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': csrfToken,
+                                },
+                                body: JSON.stringify(data),
+                            })
                             .then(response => {
                                 if (!response.ok) throw new Error('Error al registrar la cita');
                                 return response.json();
@@ -182,22 +185,32 @@
                             .then(result => {
                                 modal.hide();
                                 calendar.refetchEvents();
-                                alert('Cita creada exitosamente.');
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Cita registrada exitosamente.',
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                });
                             })
                             .catch(error => {
                                 console.error(error);
-                                alert('Hubo un error al registrar la cita. Inténtalo de nuevo.');
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Hubo un error al registrar la cita.',
+                                    text: error.message,
+                                });
                             });
                     };
                 },
-                eventClick: function (info) {
+                eventClick: function(info) {
                     const modal = new bootstrap.Modal(document.getElementById('crearCitaModal'));
                     modal.show();
 
                     document.getElementById('crearCitaModalLabel').textContent = "Actualizar Cita";
                     document.getElementById('guardarBtn').textContent = "Actualizar";
                     document.getElementById('titulo').value = info.event.title;
-                    document.getElementById('descripcion').value = info.event.extendedProps.description || '';
+                    document.getElementById('descripcion').value = info.event.extendedProps
+                        .description || '';
                     document.getElementById('fecha').value = info.event.startStr.split('T')[0];
 
                     let horaInicio = info.event.startStr.split('T')[1].split(':').slice(0, 2).join(':');
@@ -206,39 +219,50 @@
                     document.getElementById('duracion').value = info.event.extendedProps.duracion || 60;
                     $('#paciente').val(info.event.extendedProps.paciente_id).trigger('change');
 
-                    document.getElementById('crearCitaForm').onsubmit = function (e) {
+                    document.getElementById('crearCitaForm').onsubmit = function(e) {
                         e.preventDefault();
                         const data = {
-                            title       : document.getElementById('titulo').value,
-                            description : document.getElementById('descripcion').value,
-                            fecha       : document.getElementById('fecha').value,
-                            hora_inicio : document.getElementById('horaInicio').value,
-                            duracion    : document.getElementById('duracion').value,
-                            paciente_id : document.getElementById('paciente').value
+                            title: document.getElementById('titulo').value,
+                            description: document.getElementById('descripcion').value,
+                            fecha: document.getElementById('fecha').value,
+                            hora_inicio: document.getElementById('horaInicio').value,
+                            duracion: document.getElementById('duracion').value,
+                            paciente_id: document.getElementById('paciente').value
                         };
 
                         fetch(`/citas/${info.event.id}`, {
-                            method: 'PUT',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'X-CSRF-TOKEN': csrfToken,
-                            },
-                            body: JSON.stringify(data),
-                        })
+                                method: 'PUT',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': csrfToken,
+                                },
+                                body: JSON.stringify(data),
+                            })
                             .then(response => response.json())
                             .then(result => {
                                 modal.hide();
                                 calendar.refetchEvents();
-                                alert('Cita actualizada exitosamente.');
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Cita actualizada exitosamente.',
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                });
                             })
                             .catch(error => {
                                 console.error(error);
-                                alert('Hubo un error al actualizar la cita.');
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Hubo un error al actualizar la cita.',
+                                    text: error.message,
+                                });
                             });
                     };
                 },
                 eventContent: function(eventInfo) {
-                    const { paciente } = eventInfo.event.extendedProps;
+                    const {
+                        paciente
+                    } = eventInfo.event.extendedProps;
 
                     return {
                         html: `

@@ -14,7 +14,7 @@ class CitaSeeder extends Seeder
     public function run(): void
     {
         // php artisan make:seeder CitaSeeder
-        Cita::factory()->count(50)->create();
+        Cita::factory()->count(25)->create();
         // php artisan db:seed --class=CitaSeeder
     }
 }
